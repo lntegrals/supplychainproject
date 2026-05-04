@@ -1,23 +1,58 @@
 # Supply-Chain-Geography-Food-Security
 
-## Idea
-Supply Chain Geography & Food Security
+## Project overview
+This project analyzes whether countries farther from major maritime trade hubs show different food security outcomes, focusing on undernourishment and GDP context.
 
-## Project description
-For this project, we plan to investigate how geographic distance from major international trade hubs affects food pricing and malnutrition rates in developing nations. We will analyze whether countries that are farther from major ports experience greater food price volatility and higher rates of undernourishment. The datasets will be sourced from the International Monetary Fund (IMF) and Food and Agriculture Organization (FAO), including indicators such as import/export values, food consumer price index (CPI), and the prevalence of undernourishment.
+Core analysis currently lives in:
+- `main.ipynb` (original notebook)
+- `teamX.ipynb` (modular upgraded notebook with added audit, validation, and inference sections)
 
-## Data wrangling  
-We will collect datasets from the International Monetary Fund, focusing on trade values and food-related CPI indicators, and from FAOSTAT, which provides food security metrics such as undernourishment rates. We will then clean and attempt to merge these datasets, handle missing values, and standardize country names and units to ensure consistency across sources. Additionally, we will incorporate geographic data to calculate each country's distance to the nearest major global port.
+## Research focus
+We investigate relationships among:
+- Distance to nearest major port (`dist_to_nearest_port_km`)
+- Prevalence of undernourishment (`latest_undernourishment`)
+- GDP in current USD billions (`GDP_billions_USD`)
 
-## Descriptive and exploratory analysis  
-To better understand the data, we will generate descriptive statistics summarizing food price levels, trade volumes, and undernourishment rates. We will create visualizations such as maps and distribution plots to highlight regional differences in food security and trade access. These visuals will help identify potential relationships between geographic distance, trade dependency, and food pricing patterns.
+## Repository structure
+- `data/`: raw and processed data files
+- `main.ipynb`: original exploratory notebook
+- `teamX.ipynb`: modular enhanced notebook (keeps original logic and adds rubric-oriented sections)
+- `DATA_DICTIONARY.md`: dataset, column, and source notes
+- `MODULAR_UPGRADE_PLAN.md`: independent module roadmap
+- `requirements.txt`: Python dependencies for notebook execution
 
-## Predictive analysis  
-We will build regression models to evaluate whether “Distance to Nearest Major Port” is a statistically significant predictor of food price volatility. Other variables such as trade volume, import dependency, and economic indicators will be considered as additional predictors. We will evaluate the model’s performance and visualize the results using scatter plots and regression lines to illustrate the relationship between geographic access to trade hubs and food price stability.
+## Setup (reproducibility)
+1. Create and activate a virtual environment.
+2. Install dependencies:
 
-## Clustering  
-We will apply clustering algorithms to identify clusters or patterns in the data, such as countries with similar food price volatility, undernourishment, and/or distance from major ports. We will visualize the clustering results using methods such as scatter plots, cluster maps, and geographical maps to highlight the relationships between these variables and the geographical distribution of the given metrics, especially as they relate to the locations of major ports.
+```bash
+pip install -r requirements.txt
+```
 
-## Statistical inference  
-We will conduct statistical tests to determine whether the observed relationships between port distance, food price volatility, and undernourishment are statistically significant. The results will be presented using visual tools such as confidence interval plots or bar charts to clearly communicate findings and highlight meaningful patterns.
-Through this project, we hope to gain a better understanding of how global trade geography influences food security. By combining economic, geographic, and statistical analysis, we will use visualizations to effectively communicate insights about how supply chain accessibility may contribute to disparities in food availability and nutrition across developing countries.  
+3. Launch Jupyter:
+
+```bash
+jupyter notebook
+```
+
+4. Open either notebook:
+- `main.ipynb` for original workflow
+- `teamX.ipynb` for modular enhanced workflow
+
+## Data loading behavior
+All primary inputs are read from `data/`.
+
+Current notebook-generated outputs may be written to repository root by existing cells. This behavior is preserved to avoid breaking prior analysis and can be standardized in a later module.
+
+## Attribution and source status
+- Dataset family claims (IMF / FAO / World Bank-style food indicators) are documented in `DATA_DICTIONARY.md`.
+- Exact source URLs are marked as TODO where not yet verified.
+- Natural Earth boundaries are loaded at runtime in notebook mapping cells.
+
+## Current limitations
+- Name-based country joins may drop unmatched records.
+- Inference remains correlational and does not establish causality.
+- Data provenance URLs need final verification and citation formatting.
+
+## Next-step options
+See `MODULAR_UPGRADE_PLAN.md` for independent modules that can be accepted individually without full refactor.
