@@ -1,0 +1,7 @@
+
+.venv-test/
+.ipynb_checkpoints/
+teamX.executed.ipynb
+processed_food_security_analysis.csv
+processed_food_security_analysis_with_gdp.csv
+processed_food_security_analysis_with_gdp_clustered.csv
